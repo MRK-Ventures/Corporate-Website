@@ -8,11 +8,10 @@
     content="MRK Ventures is a premier ecosystem uniting forward momentum, high-trust relational capital, and elite operational knowledge for founders, visionary leaders, and high-growth ventures.">
   <title>MRK Ventures | Momentum • Relationships • Knowledge</title>
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts (Optimized: Loaded only active font family) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Montserrat:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
     rel="stylesheet">
 
   <!-- Font Awesome Icons -->
@@ -75,12 +74,6 @@
       font-weight: 400;
       letter-spacing: 0.38em;
       color: #D9AE5E;
-    }
-
-    @keyframes shimmer {
-      to {
-        background-position: 200% center;
-      }
     }
 
     .border-gold-subtle {
@@ -146,9 +139,9 @@
   <!-- Notification Banner / Toast Message Box -->
   <div id="toastNotification"
     class="fixed bottom-6 right-6 z-50 transform translate-y-32 opacity-0 transition-all duration-500 max-w-md bg-brand-card border border-brand-gold/60 p-4 rounded-xl shadow-gold-glow flex items-start gap-3">
-    <div
+    <div id="toastIconContainer"
       class="w-8 h-8 rounded-full bg-brand-gold/20 flex items-center justify-center text-brand-gold flex-shrink-0 mt-0.5">
-      <i class="fa-solid fa-check"></i>
+      <i id="toastIcon" class="fa-solid fa-check"></i>
     </div>
     <div>
       <h4 class="text-sm font-semibold text-white tracking-wide" id="toastTitle">Inquiry Received</h4>
@@ -174,9 +167,9 @@
 
       <!-- Desktop Nav Links -->
       <nav class="hidden md:flex items-center space-x-8 text-sm font-medium tracking-wider">
-        <a href="#about" class="text-slate-300 hover:text-brand-gold transition-colors duration-200">About</a>
-        <a href="#pillars" class="text-slate-300 hover:text-brand-gold transition-colors duration-200">The 3 Pillars</a>
+        <a href="#hero" class="text-slate-300 hover:text-brand-gold transition-colors duration-200">About</a>
         <a href="#divisions" class="text-slate-300 hover:text-brand-gold transition-colors duration-200">Our Wings</a>
+        <a href="#pillars" class="text-slate-300 hover:text-brand-gold transition-colors duration-200">The 3 Pillars</a>
         <a href="#quote" class="text-slate-300 hover:text-brand-gold transition-colors duration-200">Philosophy</a>
       </nav>
 
@@ -206,9 +199,9 @@
     <div id="mobileMenu"
       class="md:hidden hidden bg-brand-surface/95 border-b border-brand-border px-6 py-6 transition-all duration-300">
       <div class="flex flex-col space-y-4 text-sm uppercase tracking-widest font-serif">
-        <a href="#about" class="mobile-link text-slate-300 hover:text-brand-gold py-1">About</a>
-        <a href="#pillars" class="mobile-link text-slate-300 hover:text-brand-gold py-1">The 3 Pillars</a>
+        <a href="#hero" class="mobile-link text-slate-300 hover:text-brand-gold py-1">About</a>
         <a href="#divisions" class="mobile-link text-slate-300 hover:text-brand-gold py-1">Our Wings</a>
+        <a href="#pillars" class="mobile-link text-slate-300 hover:text-brand-gold py-1">The 3 Pillars</a>
         <a href="#quote" class="mobile-link text-slate-300 hover:text-brand-gold py-1">Philosophy</a>
         <a href="#contact" class="mobile-link text-brand-gold font-bold py-1">Get in Touch</a>
       </div>
@@ -277,12 +270,8 @@
           <div class="mb-2 text-center lg:text-left">
             <span class="text-xs font-serif uppercase tracking-[0.3em] text-brand-gold">MRK Ventures Corporate
               Divisions</span>
-            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-2">Our Three <span
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-2">Our FOUR <span
                 class="text-gold-gradient">Distinct Wings</span></h2>
-            <p class="text-slate-400 text-sm sm:text-base leading-relaxed mt-2">
-              Select a division below to discover how we architect growth and execute excellence across our three core
-              pillars.
-            </p>
           </div>
 
           <!-- Wing 1 -->
@@ -295,17 +284,16 @@
             <div class="flex-grow">
               <h3
                 class="font-serif text-lg font-bold text-white mb-1 group-hover:text-brand-gold-light transition-colors">
-                MRK Digital MarTech/AdTech Services</h3>
-              <p class="text-slate-400 text-xs leading-relaxed">State-of-the-art Marketing Technologies to aggressively
-                scale Digital Dominance & Growth Intelligence, and Exclusive Brand Activations.</p>
+                MRK Marketing</h3>
+              <p class="text-slate-400 text-xs leading-relaxed">End-to-end marketing intelligence, creative excellence
+                and integrated brand activations — engineered to amplify market presence, accelerate business growth and
+                create lasting brand dominance.</p>
             </div>
             <div
               class="flex-shrink-0 text-brand-gold opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-1">
               <i class="fa-solid fa-arrow-down"></i>
             </div>
           </a>
-          
-          
 
           <!-- Wing 2 -->
           <a href="#wing-events"
@@ -317,7 +305,7 @@
             <div class="flex-grow">
               <h3
                 class="font-serif text-lg font-bold text-white mb-1 group-hover:text-brand-gold-light transition-colors">
-                MRK Signature Event Management Services</h3>
+                MRK Signature Events</h3>
               <p class="text-slate-400 text-xs leading-relaxed">Architecting high-prestige corporate summits, personal
                 events, and exclusive networking masterminds.</p>
             </div>
@@ -337,35 +325,38 @@
             <div class="flex-grow">
               <h3
                 class="font-serif text-lg font-bold text-white mb-1 group-hover:text-brand-gold-light transition-colors">
-                MRK Education (Executive education & Coaching)</h3>
-              <p class="text-slate-400 text-xs leading-relaxed">Elite Executive Education for Business/IT skill mastery
-                and Institute of Excellence for pre-university coaching (8th (General) to 12th (Science) Standard).</p>
+                MRK Education (Academy)</h3>
+              <p class="text-slate-400 text-xs leading-relaxed">Empowering students from Classes VIII–XII (Bengali &
+                English Medium) through structured academic coaching, competitive examination guidance, and holistic
+                personal/professional skill development.</p>
             </div>
             <div
               class="flex-shrink-0 text-brand-gold opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-1">
               <i class="fa-solid fa-arrow-down"></i>
             </div>
           </a>
-          
-          <!-- Wing 4-->
-          <a href="#wing-healthare"
+
+          <!-- Wing 4 -->
+          <a href="#wing-healthcare"
             class="group bg-brand-card/60 backdrop-blur-md p-5 sm:p-6 rounded-2xl border border-brand-border hover:border-brand-gold/60 transition-all duration-300 flex items-center gap-5 hover:-translate-y-1 hover:shadow-gold-glow block">
             <div
               class="text-brand-gold text-2xl flex-shrink-0 w-14 h-14 bg-brand-surface rounded-xl flex items-center justify-center border border-brand-gold/30 group-hover:scale-110 group-hover:bg-brand-gold group-hover:text-brand-black transition-all">
-              <i class="fa-solid fa-graduation-cap"></i>
+              <i class="fa-solid fa-heart-pulse"></i>
             </div>
             <div class="flex-grow">
               <h3
                 class="font-serif text-lg font-bold text-white mb-1 group-hover:text-brand-gold-light transition-colors">
-                MRK Healthcare </h3>
-              <p class="text-slate-400 text-xs leading-relaxed">Premium Healcare Service (Polyclinic, Pathology, Physiotherapy etc)</p>
+                MRK Healthcare</h3>
+              <p class="text-slate-400 text-xs leading-relaxed">Delivering accessible, quality-driven and
+                patient-centric healthcare through integrated medical consultations, diagnostic services, preventive
+                healthcare, physiotherapy and wellness solutions.</p>
             </div>
             <div
               class="flex-shrink-0 text-brand-gold opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-1">
               <i class="fa-solid fa-arrow-down"></i>
             </div>
           </a>
-          
+
         </div>
       </div>
 
@@ -412,7 +403,129 @@
         </p>
       </div>
 
-      <!-- Wing 1: Education (MRK Academy) -->
+      <!-- Wing 1: Marketing (MarTech/AdTech Services) -->
+      <div id="wing-martech"
+        class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-28 pt-8 border-t border-brand-border/40">
+        <div class="lg:col-span-5 relative group">
+          <div
+            class="relative w-full aspect-square max-h-[420px] rounded-2xl bg-brand-card border border-brand-border overflow-hidden flex items-center justify-center hover:border-brand-gold/50 transition-colors shadow-2xl">
+            <div class="absolute inset-0 bg-luxury-grid opacity-30"></div>
+            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-brand-black/90"></div>
+            <div
+              class="w-48 h-48 rounded-full bg-brand-gold/10 absolute blur-3xl group-hover:bg-brand-gold/20 transition-all duration-500">
+            </div>
+
+            <div
+              class="relative z-10 drop-shadow-[0_0_15px_rgba(212,175,55,0.4)] group-hover:scale-110 transition-transform duration-500 w-56 h-56 sm:w-64 sm:h-64">
+              <img src="MRK-Advertising.jpg" alt="MRK Advertising" loading="lazy"
+                class="w-full h-full object-contain rounded-full" />
+            </div>
+
+            <div
+              class="absolute bottom-6 left-8 right-8 border-t border-brand-border/60 pt-4 flex justify-between items-center">
+              <span class="text-[10px] text-slate-500 uppercase tracking-widest font-serif">Division I</span>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-7 lg:pl-8">
+          <div class="inline-flex items-center gap-3 mb-4">
+            <span class="w-8 h-[1px] bg-brand-gold"></span>
+            <span class="text-xs font-serif uppercase tracking-[0.25em] text-brand-gold">Wing 01</span>
+          </div>
+          <h3 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-6">MRK <span
+              class="text-gold-gradient">Marketing</span></h3>
+          <p class="text-slate-300 leading-relaxed mb-6 font-light">
+            Deploying cutting-edge advertising technology and data-driven marketing frameworks. We architect intelligent
+            digital engines that capture attention, optimize conversion at scale, and drive exponential return on
+            investment across all digital landscapes.
+          </p>
+          <ul class="space-y-4 text-sm text-slate-400 mb-8">
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-check text-brand-gold mt-1 text-[10px]"></i>
+              <span><strong>Omnichannel Advertising:</strong> Precision media buying across programmatic, social, and
+                search ecosystems.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-check text-brand-gold mt-1 text-[10px]"></i>
+              <span><strong>Marketing Automation:</strong> Integrating advanced CRM, lead-nurturing sequences, and
+                lifecycle marketing tech.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-check text-brand-gold mt-1 text-[10px]"></i>
+              <span><strong>Data Intelligence & Analytics:</strong> Turning raw audience data into actionable,
+                revenue-generating insights.</span>
+            </li>
+          </ul>
+          <a href="martech.html"
+            class="inline-flex items-center gap-2 text-xs font-serif uppercase tracking-widest text-brand-gold hover:text-white transition-colors duration-200">
+            <span>Discover Digital Dominance</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Wing 2: Event Management -->
+      <div id="wing-events"
+        class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-28 pt-8 border-t border-brand-border/40">
+        <div class="lg:col-span-5 relative group">
+          <div
+            class="relative w-full aspect-square max-h-[420px] rounded-2xl bg-brand-card border border-brand-border overflow-hidden flex items-center justify-center hover:border-brand-gold/50 transition-colors shadow-2xl">
+            <div class="absolute inset-0 bg-luxury-grid opacity-30"></div>
+            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-brand-black/90"></div>
+            <div
+              class="w-48 h-48 rounded-full bg-brand-gold/10 absolute blur-3xl group-hover:bg-brand-gold/20 transition-all duration-500">
+            </div>
+
+            <div
+              class="relative z-10 drop-shadow-[0_0_15px_rgba(212,175,55,0.4)] group-hover:scale-110 transition-transform duration-500 w-56 h-56 sm:w-64 sm:h-64">
+              <img src="MRK-Events.jpg" alt="MRK Events" loading="lazy"
+                class="w-full h-full object-contain rounded-full" />
+            </div>
+
+            <div
+              class="absolute bottom-6 left-8 right-8 border-t border-brand-border/60 pt-4 flex justify-between items-center">
+              <span class="text-[10px] text-slate-500 uppercase tracking-widest font-serif">Division II</span>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-7 lg:pl-8">
+          <div class="inline-flex items-center gap-3 mb-4">
+            <span class="w-8 h-[1px] bg-brand-gold"></span>
+            <span class="text-xs font-serif uppercase tracking-[0.25em] text-brand-gold">Wing 02</span>
+          </div>
+          <h3 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-6">MRK <span
+              class="text-gold-gradient">Signature Events</span></h3>
+          <p class="text-slate-300 leading-relaxed mb-6 font-light">
+            Curating bespoke, high-impact events and immersive brand experiences. From intimate executive masterminds to
+            large-scale corporate summits, we orchestrate flawless environments that facilitate networking, brand
+            elevation, and transformative momentum.
+          </p>
+          <ul class="space-y-4 text-sm text-slate-400 mb-8">
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-check text-brand-gold mt-1 text-[10px]"></i>
+              <span><strong>Corporate Summits:</strong> End-to-end production of industry-leading conferences and
+                corporate offsites.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-check text-brand-gold mt-1 text-[10px]"></i>
+              <span><strong>Exclusive Masterminds:</strong> Hyper-curated, private roundtable experiences for top-tier
+                investors and founders.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-check text-brand-gold mt-1 text-[10px]"></i>
+              <span><strong>Immersive Brand Activations:</strong> Luxury product launches and experiences that cement
+                brand prestige.</span>
+            </li>
+          </ul>
+          <a href="events.html"
+            class="inline-flex items-center gap-2 text-xs font-serif uppercase tracking-widest text-brand-gold hover:text-white transition-colors duration-200">
+            <span>Explore Event Architecture</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Wing 3: Education (MRK Academy) -->
       <div id="wing-education"
         class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-28 pt-8 border-t border-brand-border/40">
         <div class="lg:col-span-5 relative group">
@@ -426,24 +539,23 @@
 
             <div
               class="relative z-10 drop-shadow-[0_0_15px_rgba(212,175,55,0.4)] group-hover:scale-110 transition-transform duration-500 w-56 h-56 sm:w-64 sm:h-64">
-              <img src="MRK-education.jpg" alt="MRK Education" loading="lazy"
+              <img src="MRK-Education.jpg" alt="MRK Education" loading="lazy"
                 class="w-full h-full object-contain rounded-full" />
             </div>
 
             <div
               class="absolute bottom-6 left-8 right-8 border-t border-brand-border/60 pt-4 flex justify-between items-center">
               <span class="text-[10px] text-slate-500 uppercase tracking-widest font-serif">Division III</span>
-              <span class="text-[10px] text-brand-gold uppercase tracking-widest font-serif">Education</span>
             </div>
           </div>
         </div>
         <div class="lg:col-span-7 lg:pl-8">
           <div class="inline-flex items-center gap-3 mb-4">
             <span class="w-8 h-[1px] bg-brand-gold"></span>
-            <span class="text-xs font-serif uppercase tracking-[0.25em] text-brand-gold">Wing 01</span>
+            <span class="text-xs font-serif uppercase tracking-[0.25em] text-brand-gold">Wing 03</span>
           </div>
-          <h3 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-6">Education & <span
-              class="text-gold-gradient">Coaching</span></h3>
+          <h3 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-6">MRK <span
+              class="text-gold-gradient">Education (Academy)</span></h3>
           <p class="text-slate-300 leading-relaxed mb-6 font-light">
             Equipping visionaries and aspiring leaders with the cognitive frameworks, tactical skills, and executive
             presence required to dominate their sectors. This division serves as the intellectual crucible where raw
@@ -474,70 +586,8 @@
         </div>
       </div>
 
-      <!-- Wing 2: Event Management -->
-      <div id="wing-events"
-        class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-28 pt-8 border-t border-brand-border/40">
-        <div class="lg:col-span-7 order-2 lg:order-1 lg:pr-8">
-          <div class="inline-flex items-center gap-3 mb-4">
-            <span class="w-8 h-[1px] bg-brand-gold"></span>
-            <span class="text-xs font-serif uppercase tracking-[0.25em] text-brand-gold">Wing 02</span>
-          </div>
-          <h3 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-6">Event <span
-              class="text-gold-gradient">Management</span></h3>
-          <p class="text-slate-300 leading-relaxed mb-6 font-light">
-            Curating bespoke, high-impact events and immersive brand experiences. From intimate executive masterminds to
-            large-scale corporate summits, we orchestrate flawless environments that facilitate networking, brand
-            elevation, and transformative momentum.
-          </p>
-          <ul class="space-y-4 text-sm text-slate-400 mb-8">
-            <li class="flex items-start gap-3">
-              <i class="fa-solid fa-check text-brand-gold mt-1 text-[10px]"></i>
-              <span><strong>Corporate Summits:</strong> End-to-end production of industry-leading conferences and
-                corporate offsites.</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <i class="fa-solid fa-check text-brand-gold mt-1 text-[10px]"></i>
-              <span><strong>Exclusive Masterminds:</strong> Hyper-curated, private roundtable experiences for top-tier
-                investors and founders.</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <i class="fa-solid fa-check text-brand-gold mt-1 text-[10px]"></i>
-              <span><strong>Immersive Brand Activations:</strong> Luxury product launches and experiences that cement
-                brand prestige.</span>
-            </li>
-          </ul>
-          <a href="events.html"
-            class="inline-flex items-center gap-2 text-xs font-serif uppercase tracking-widest text-brand-gold hover:text-white transition-colors duration-200">
-            <span>Explore Event Architecture</span>
-            <i class="fa-solid fa-arrow-right"></i>
-          </a>
-        </div>
-        <div class="lg:col-span-5 relative group order-1 lg:order-2">
-          <div
-            class="relative w-full aspect-square max-h-[420px] rounded-2xl bg-brand-card border border-brand-border overflow-hidden flex items-center justify-center hover:border-brand-gold/50 transition-colors shadow-2xl">
-            <div class="absolute inset-0 bg-luxury-grid opacity-30"></div>
-            <div class="absolute inset-0 bg-gradient-to-bl from-transparent to-brand-black/90"></div>
-            <div
-              class="w-48 h-48 rounded-full bg-brand-gold/10 absolute blur-3xl group-hover:bg-brand-gold/20 transition-all duration-500">
-            </div>
-
-            <div
-              class="relative z-10 drop-shadow-[0_0_15px_rgba(212,175,55,0.4)] group-hover:scale-110 transition-transform duration-500 w-56 h-56 sm:w-64 sm:h-64">
-              <img src="MRK Events.jpg" alt="MRK Events" loading="lazy"
-                class="w-full h-full object-contain rounded-full" />
-            </div>
-
-            <div
-              class="absolute bottom-6 left-8 right-8 border-t border-brand-border/60 pt-4 flex justify-between items-center">
-              <span class="text-[10px] text-slate-500 uppercase tracking-widest font-serif">Division II</span>
-              <span class="text-[10px] text-brand-gold uppercase tracking-widest font-serif">Experiences</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Wing 1: Marketing (MarTech/AdTech Services) -->
-      <div id="wing-martech"
+      <!-- Wing 4: Healthcare (MRK Healthcare) -->
+      <div id="wing-healthcare"
         class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pt-8 border-t border-brand-border/40">
         <div class="lg:col-span-5 relative group">
           <div
@@ -550,57 +600,60 @@
 
             <div
               class="relative z-10 drop-shadow-[0_0_15px_rgba(212,175,55,0.4)] group-hover:scale-110 transition-transform duration-500 w-56 h-56 sm:w-64 sm:h-64">
-              <img src="MRK-MarTech.jpg" alt="Marketing (MarTech/AdTech Services)" loading="lazy"
+              <img src="MRK-Healthcare.jpg" alt="MRK Healthcare" loading="lazy"
                 class="w-full h-full object-contain rounded-full" />
             </div>
 
             <div
               class="absolute bottom-6 left-8 right-8 border-t border-brand-border/60 pt-4 flex justify-between items-center">
-              <span class="text-[10px] text-slate-500 uppercase tracking-widest font-serif">Division III</span>
-              <span class="text-[10px] text-brand-gold uppercase tracking-widest font-serif">Technology</span>
+              <span class="text-[10px] text-slate-500 uppercase tracking-widest font-serif">Division IV</span>
             </div>
           </div>
         </div>
         <div class="lg:col-span-7 lg:pl-8">
           <div class="inline-flex items-center gap-3 mb-4">
             <span class="w-8 h-[1px] bg-brand-gold"></span>
-            <span class="text-xs font-serif uppercase tracking-[0.25em] text-brand-gold">Wing 03</span>
+            <span class="text-xs font-serif uppercase tracking-[0.25em] text-brand-gold">Wing 04</span>
           </div>
-          <h3 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-6">Digital MarTech / <span
-              class="text-gold-gradient">AdTech Services</span></h3>
+          <h3 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-6">MRK <span
+              class="text-gold-gradient">Healthcare</span></h3>
           <p class="text-slate-300 leading-relaxed mb-6 font-light">
-            Deploying cutting-edge advertising technology and data-driven marketing frameworks. We architect intelligent
-            digital engines that capture attention, optimize conversion at scale, and drive exponential return on
-            investment across all digital landscapes.
+            Delivering comprehensive healthcare solutions through integrated medical expertise, advanced diagnostic
+            capabilities and patient-centric wellness services. This division brings together medical consultation,
+            diagnostic excellence and therapeutic care to create an accessible, coordinated healthcare ecosystem focused
+            on better health outcomes and improved quality of life.
           </p>
           <ul class="space-y-4 text-sm text-slate-400 mb-8">
             <li class="flex items-start gap-3">
               <i class="fa-solid fa-check text-brand-gold mt-1 text-[10px]"></i>
-              <span><strong>Omnichannel Advertising:</strong> Precision media buying across programmatic, social, and
-                search ecosystems.</span>
+              <span><strong>Multispecialty Polyclinic:</strong> Comprehensive medical consultations, specialist
+                healthcare services and coordinated patient care across diverse medical disciplines.</span>
             </li>
             <li class="flex items-start gap-3">
               <i class="fa-solid fa-check text-brand-gold mt-1 text-[10px]"></i>
-              <span><strong>Marketing Automation:</strong> Integrating advanced CRM, lead-nurturing sequences, and
-                lifecycle marketing tech.</span>
+              <span><strong>Pathology & Diagnostic Services:</strong> Reliable laboratory investigations, diagnostic
+                testing and health assessment services to support accurate clinical evaluation and informed medical
+                decisions.</span>
             </li>
             <li class="flex items-start gap-3">
               <i class="fa-solid fa-check text-brand-gold mt-1 text-[10px]"></i>
-              <span><strong>Data Intelligence & Analytics:</strong> Turning raw audience data into actionable,
-                revenue-generating insights.</span>
+              <span><strong>Rehabilitation & Wellbeing:</strong> Personalised physiotherapy, physical rehabilitation
+                and therapeutic care designed to restore mobility, improve functionality and enhance overall
+                wellbeing.</span>
             </li>
           </ul>
-          <a href="martech.html"
+          <a href="healthcare.html"
             class="inline-flex items-center gap-2 text-xs font-serif uppercase tracking-widest text-brand-gold hover:text-white transition-colors duration-200">
-            <span>Discover Digital Dominance</span>
+            <span>Enter into Healthcare</span>
             <i class="fa-solid fa-arrow-right"></i>
           </a>
         </div>
       </div>
+
     </div>
   </section>
 
-  <!-- THE FOUR PILLARS SECTION -->
+  <!-- THE THREE PILLARS SECTION -->
   <section id="pillars" class="py-28 relative bg-black border-y border-brand-border">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-20">
@@ -793,8 +846,7 @@
                 <div>
                   <h4 class="text-xs uppercase font-serif tracking-widest text-slate-400">Official Social Media</h4>
                   <div class="flex items-center gap-3 mt-2">
-                    <a href="https://www.facebook.com/MRKVenturesFB/" target="_blank"
-                      rel="noopener noreferrer"
+                    <a href="https://www.facebook.com/MRKVenturesFB/" target="_blank" rel="noopener noreferrer"
                       class="w-8 h-8 rounded-full bg-brand-surface border border-brand-border hover:border-brand-gold flex items-center justify-center text-slate-300 hover:text-brand-gold transition-all"
                       aria-label="Visit Facebook" title="Facebook">
                       <i class="fa-brands fa-facebook-f text-xs"></i>
@@ -853,7 +905,7 @@
                 </div>
               </div>
 
-              <!-- Row 2 (Added Mobile Number) -->
+              <!-- Row 2 -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
                   <label class="block text-xs uppercase tracking-wider font-medium text-slate-300 mb-2">Mobile Number
@@ -871,7 +923,7 @@
                 </div>
               </div>
 
-              <!-- Row 3 (Added Company Name) -->
+              <!-- Row 3 -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
                   <label class="block text-xs uppercase tracking-wider font-medium text-slate-300 mb-2">Company
@@ -885,10 +937,11 @@
                   <select id="formInterest" name="interest" required
                     class="w-full bg-brand-surface border border-brand-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-gold transition-colors cursor-pointer">
                     <option value="" disabled selected class="text-slate-500">Select an area of interest</option>
-                    <option value="education & Coaching" class="bg-brand-surface">Education (education & Coaching)</option>
-                    <option value="Event Management" class="bg-brand-surface">Event Management</option>
                     <option value="Digital MarTech / AdTech Services" class="bg-brand-surface">Digital MarTech / AdTech
                       Services</option>
+                    <option value="Event Management" class="bg-brand-surface">Event Management</option>
+                    <option value="Education & Coaching" class="bg-brand-surface">Education & Coaching</option>
+                    <option value="Healthcare Services" class="bg-brand-surface">Healthcare Services</option>
                     <option value="Strategic Partnerships" class="bg-brand-surface">Strategic Partnerships</option>
                     <option value="General Inquiries" class="bg-brand-surface">General Inquiries</option>
                   </select>
@@ -921,19 +974,20 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Top Brand Row -->
       <div class="flex flex-col md:flex-row items-center justify-between pb-12 border-b border-brand-border/60 gap-8">
-        <!-- Logo Lockup matching the brand image -->
+        <!-- Logo Lockup -->
         <div class="flex flex-col items-center md:items-start text-center md:text-left">
           <div class="w-48 sm:w-64 h-auto mb-2">
-            <img src="MRK.jpg" alt="MRK Ventures Logo" class="w-full h-auto mix-blend-screen object-contain" />
+            <img src="MRK.jpg" alt="MRK Ventures Logo" loading="lazy"
+              class="w-full h-auto mix-blend-screen object-contain" />
           </div>
         </div>
 
         <!-- Quick Nav in Footer -->
         <div class="flex flex-wrap justify-center gap-6 text-xs uppercase tracking-wider text-slate-400 font-medium">
-          <a href="#about" class="hover:text-brand-gold transition-colors">About</a>
-          <a href="#pillars" class="hover:text-brand-gold transition-colors">Pillars</a>
+          <a href="#hero" class="hover:text-brand-gold transition-colors">About</a>
           <a href="#divisions" class="hover:text-brand-gold transition-colors">Our Wings</a>
-          <a href="#community" class="hover:text-brand-gold transition-colors">Community</a>
+          <a href="#pillars" class="hover:text-brand-gold transition-colors">Pillars</a>
+          <a href="#quote" class="hover:text-brand-gold transition-colors">Philosophy</a>
           <a href="https://www.facebook.com/MRKVenturesFB/" target="_blank" rel="noopener noreferrer"
             class="hover:text-brand-gold transition-colors">Facebook</a>
           <a href="#contact" class="hover:text-brand-gold transition-colors">Contact</a>
@@ -961,16 +1015,35 @@
 
       <!-- Bottom Copyright & Disclaimers -->
       <div
-        class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4 text-center sm:text-left">
-        <p>&copy; <span id="currentYear"></span> MRK Ventures. All Rights Reserved. Momentum • Relationships •
-          Knowledge.</p>
-        <div class="flex items-center gap-6">
-          <a href="#about" class="hover:text-slate-300 transition-colors">Privacy Policy</a>
-          <span>•</span>
-          <a href="#about" class="hover:text-slate-300 transition-colors">Terms of Service</a>
-          <span>•</span>
-          <a href="#hero" class="text-brand-gold hover:underline">Back to top &uarr;</a>
+        class="pt-8 flex flex-col lg:flex-row items-center justify-between text-xs text-slate-400 gap-4 text-center lg:text-left">
+        <div class="space-y-1.5">
+          <p>&copy; <span id="currentYear"></span> <strong class="text-slate-200 font-semibold">EVENTURELIFE</strong>.
+            All Rights Reserved. Momentum • Relationships • Knowledge.</p>
+          <p class="text-[11px] text-slate-500">
+            MSME: <span class="text-slate-300">UDYAM-WB-14-0129507</span>
+            <span class="mx-2 text-brand-border">|</span>
+            GSTIN: <span class="text-slate-300">19ANVPR0258F1ZH</span>
+          </p>
         </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
+          <div class="flex items-center gap-4">
+            <a href="#pillars" class="hover:text-slate-300 transition-colors">Privacy Policy</a>
+            <span>•</span>
+            <a href="#pillars" class="hover:text-slate-300 transition-colors">Terms of Service</a>
+            <span>•</span>
+            <a href="#hero" class="text-brand-gold hover:underline">Back to top &uarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Developer Attribution -->
+      <div class="mt-6 pt-6 border-t border-brand-border/40 text-center text-[11px] text-slate-500">
+        Site developed by
+        <a href="https://www.cogniverse.co.in" target="_blank" rel="noopener noreferrer"
+          class="text-brand-gold hover:text-brand-gold-light font-medium transition-colors underline decoration-brand-gold/40 underline-offset-4">
+          CogniVerse ADVISORY LLP (CVA)
+        </a>
       </div>
     </div>
   </footer>
@@ -979,7 +1052,7 @@
   <script>
     const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     const MOBILE_REGEX = /^[6-9]\d{9}$/;
-        
+
     // Set Current Year Dynamically
     document.getElementById('currentYear').textContent = new Date().getFullYear();
 
@@ -1015,18 +1088,20 @@
       } else {
         mainHeader.classList.remove('shadow-2xl', 'bg-brand-black/90');
       }
-    });
+    }, { passive: true });
 
     // Toast Notification System
     const toast = document.getElementById('toastNotification');
     const toastTitle = document.getElementById('toastTitle');
     const toastMessage = document.getElementById('toastMessage');
+    const toastIcon = document.getElementById('toastIcon');
     let toastTimeout;
 
-    function showToast(title, message) {
+    function showToast(title, message, isError = false) {
       if (toastTimeout) clearTimeout(toastTimeout);
       toastTitle.textContent = title;
       toastMessage.textContent = message;
+      toastIcon.className = isError ? 'fa-solid fa-triangle-exclamation' : 'fa-solid fa-check';
       toast.classList.remove('translate-y-32', 'opacity-0');
       toast.classList.add('translate-y-0', 'opacity-100');
 
@@ -1046,9 +1121,6 @@
       const btnSubmit = document.getElementById('btnSubmit');
       const submitBtnText = document.getElementById('submitBtnText');
 
-      btnSubmit.disabled = true;
-      submitBtnText.textContent = 'Processing Inquiry...';
-
       // 1. Capture all form data
       const name = document.getElementById('formName').value.trim();
       const email = document.getElementById('formEmail').value.trim().toLowerCase();
@@ -1060,30 +1132,26 @@
 
       // Email Validation
       if (!EMAIL_REGEX.test(email)) {
-        e.preventDefault();
-        alert("Please enter a valid email address (e.g. name@domain.com).");
-        btnSubmit.disabled = false;
-        submitBtnText.textContent = 'Submit Formal Inquiry';
-        document.getElementById("formEmail").focus();
+        showToast('Invalid Email', 'Please enter a valid email address (e.g. name@domain.com).', true);
+        document.getElementById('formEmail').focus();
         return;
       }
 
       // Mobile number validation (10 digits, Indian format)
       if (!MOBILE_REGEX.test(phone)) {
-        e.preventDefault();
-        alert("Please enter a valid 10-digit Indian mobile number starting with Carrier 6, 7, 8, or 9.");
-        btnSubmit.disabled = false;
-        submitBtnText.textContent = 'Submit Formal Inquiry';
-        document.getElementById("phone").focus();
+        showToast('Invalid Mobile Number', 'Please enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.', true);
+        document.getElementById('formPhone').focus();
         return;
       }
 
+      btnSubmit.disabled = true;
+      submitBtnText.textContent = 'Processing Inquiry...';
+
       // 2. PREPARE EMAIL PAYLOAD
-      // Using FormSubmit's AJAX endpoint. Replace the email below with your actual receiving address.
       const emailEndpoint = "https://formsubmit.co/ajax/hello@mrkventures.in";
 
       const emailPayload = {
-        _subject: `New MRK Inquiry: ${interest} - ${name}`, // Custom Email Subject
+        _subject: `New MRK Inquiry: ${interest} - ${name}`,
         Name: name,
         Email: email,
         Phone: phone,
@@ -1113,7 +1181,6 @@ ${message}`;
 
       // 4. EXECUTE SPLIT SUBMISSION (Send Email, then trigger WhatsApp)
       try {
-        // Send silent background POST request to email API
         await fetch(emailEndpoint, {
           method: "POST",
           headers: {
@@ -1126,7 +1193,7 @@ ${message}`;
         console.error("Email API failed, continuing to WhatsApp:", error);
       } finally {
         setTimeout(() => {
-          window.open(whatsappUrl, '_blank');
+          window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 
           // Reset UI
           btnSubmit.disabled = false;
@@ -1143,19 +1210,14 @@ ${message}`;
     }
 
     // Clipboard Copy Helper
-    function copyShareLink() {
+    async function copyShareLink() {
       const shareUrl = "https://www.facebook.com/MRKVenturesFB/";
-      const dummy = document.createElement("input");
-      document.body.appendChild(dummy);
-      dummy.value = shareUrl;
-      dummy.select();
       try {
-        document.execCommand("copy");
+        await navigator.clipboard.writeText(shareUrl);
         showToast('Link Copied', 'The official MRK Facebook community link was copied to your clipboard.');
       } catch (err) {
         showToast('Direct Link', shareUrl);
       }
-      document.body.removeChild(dummy);
     }
   </script>
 </body>
